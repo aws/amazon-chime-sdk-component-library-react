@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update the `amazon-chime-sdk-js` dev and peer dependency to `^3.33.0`. That release resets the
+  local mute state on `stopAudioInput()`, so with a `deviceController` passed to `MeetingProvider`,
+  leaving a meeting while muted no longer leaves Amazon Voice Focus bypassed in the next meeting. It
+  also unbinds the destroyed `EventController` from a reused device controller.
+
 ### Fixed
 
 - Restart the selected microphone in `listAndSelectDevices` after `leave()` when a `deviceController` is passed to `MeetingProvider`. The selection persists across leave and rejoin, but `leave()` stops the mic, so rejoining left it stopped. A kept transform device such as Voice Focus restarts its underlying device.
