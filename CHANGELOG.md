@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restart the selected microphone in `listAndSelectDevices` after `leave()` when a `deviceController` is passed to `MeetingProvider`. The selection persists across leave and rejoin, but `leave()` stops the mic, so rejoining left it stopped. A kept transform device such as Voice Focus restarts its underlying device.
 - Update `useLocalAudioInputActivity` when the selected microphone restarts. The hook attached only when the selected device changed, so after `leave()` and rejoin the meter stayed flat for the same device.
 - Keep the microphone stopped when the audio input list changes after `leave()` with a `deviceController` passed to `MeetingProvider`. `AudioInputProvider` restarted the mic, so plugging in a device after leaving turned the mic back on.
+- Keep the next meeting connected when the previous meeting's `audioVideoDidStop` arrives after the
+  next `join()`.
 
 
 ## [3.12.0] - 2025-06-10
