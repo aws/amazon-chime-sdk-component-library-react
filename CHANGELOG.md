@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.14.0] - 2026-10-21
+## [3.14.0] - 2026-11-30
 
 ### Added
 
@@ -15,18 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update the `amazon-chime-sdk-js` dev and peer dependency to `^3.33.0`. That release resets the
-  local mute state on `stopAudioInput()`, so with a `deviceController` passed to `MeetingProvider`,
-  leaving a meeting while muted no longer leaves Amazon Voice Focus bypassed in the next meeting.
-- `MeetingManager` now calls [`meetingSession.destroy()`](https://aws.github.io/amazon-chime-sdk-js/classes/defaultmeetingsession.html#destroy)
-  once the meeting stops to release the session's resources. The session destroys an
-  `eventController` passed to `join()` when it implements `destroy()`, so create a new one for each
-  `join()`.
-
 ### Fixed
-
-- Keep the next meeting connected when the previous meeting's `audioVideoDidStop` arrives after the
-  next `join()`.
 
 ## [3.13.0] - 2025-11-10
 
@@ -42,11 +31,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Update the `amazon-chime-sdk-js` dev and peer dependency to `^3.33.0`. That release resets the
+  local mute state on `stopAudioInput()`, so with a `deviceController` passed to `MeetingProvider`,
+  leaving a meeting while muted no longer leaves Amazon Voice Focus bypassed in the next meeting.
+- `MeetingManager` now calls [`meetingSession.destroy()`](https://aws.github.io/amazon-chime-sdk-js/classes/defaultmeetingsession.html#destroy)
+  once the meeting stops to release the session's resources. The session destroys an
+  `eventController` passed to `join()` when it implements `destroy()`, so create a new one for each
+  `join()`.
+
 ### Fixed
 
 - Restart the selected microphone in `listAndSelectDevices` after `leave()` when a `deviceController` is passed to `MeetingProvider`. The selection persists across leave and rejoin, but `leave()` stops the mic, so rejoining left it stopped. A kept transform device such as Voice Focus restarts its underlying device.
 - Update `useLocalAudioInputActivity` when the selected microphone restarts. The hook attached only when the selected device changed, so after `leave()` and rejoin the meter stayed flat for the same device.
 - Keep the microphone stopped when the audio input list changes after `leave()` with a `deviceController` passed to `MeetingProvider`. `AudioInputProvider` restarted the mic, so plugging in a device after leaving turned the mic back on.
+- Keep the next meeting connected when the previous meeting's `audioVideoDidStop` arrives after the
+  next `join()`.
 
 
 ## [3.12.0] - 2025-06-10
