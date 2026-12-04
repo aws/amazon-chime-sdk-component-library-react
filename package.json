@@ -58,7 +58,7 @@
     "@storybook/addon-themes": "^8.3.0",
     "@storybook/blocks": "^8.3.0",
     "@storybook/react": "^8.3.0",
-    "@storybook/react-webpack5": "^8.3.0",
+    "@storybook/react-webpack5": "^11.0.2",
     "@storybook/testing-library": "^0.2.2",
     "@storybook/theming": "^8.3.0",
     "@testing-library/dom": "^10.4.0",
