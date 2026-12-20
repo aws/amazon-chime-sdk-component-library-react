@@ -87,6 +87,10 @@ export const VoiceFocusProvider: React.FC<React.PropsWithChildren<Props>> = ({
   const addVoiceFocus = async (
     device: Device
   ): Promise<Device | VoiceFocusTransformDevice> => {
+    if (device === '') {
+      return device;
+    }
+
     logger.info(
       `Add Amazon Voice Focus to the following audio input device ${device}`
     );

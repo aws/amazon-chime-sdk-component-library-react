@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Avoid creating a Voice Focus transform device for an empty audio input device ID.
+
 ## [3.13.0] - 2025-11-10
 
 ### Added
